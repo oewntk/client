@@ -24,9 +24,9 @@ import org.oewntk.model.Synset
 object Main {
 
     private const val LEMMA_CHAR_RE = "[a-zA-Z\\u00C0-\\u00D6\\u00D8-\\u00F60-9 \\-+.,:!/']"
-    private const val SYNSET_RE = "\\d{8}-[nvars]"
+    private const val SYNSET_RE = "\\d{8}-[nvarse]"
     private const val LEMMA_RE = "$LEMMA_CHAR_RE+"
-    private const val LEX_RE = "$LEMMA_RE,[nvars]-?\\d*"
+    private const val LEX_RE = "$LEMMA_RE,[nvarse]-?\\d*"
     private const val SENSE_RE = "[a-zA-Z\\u00C0-\\u00D6\\u00D8-\\u00F60-9 \\-.+,!/':_]+%\\d+:\\d+:\\d+:$LEMMA_CHAR_RE*:\\d*"
 
     private fun classify(input: String): Args.InputType? {
