@@ -9,6 +9,8 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -66,6 +68,9 @@ class Client(
             val fetched: T = fetch<T>(path, parameter)
             fetched
         } catch (e: Exception) {
+            if (e is CancellationException) {
+                ensureActive()
+            }
             // Ktor propagates network and parsing exceptions up the stack
             System.err.println("[E] Failed to execute query: ${e.message}")
             null
@@ -95,6 +100,9 @@ class Client(
             val fetched: String = fetchText(path, parameter, options)
             fetched.pretty()
         } catch (e: Exception) {
+            if (e is CancellationException) {
+                ensureActive()
+            }
             // Ktor propagates network and parsing exceptions up the stack
             System.err.println("[E] Failed to execute query: ${e.message}")
             null
